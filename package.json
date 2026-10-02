@@ -43,7 +43,84 @@
         }
       }
     ],
-    "markdown.markdownItPlugins": true
+    "markdown.markdownItPlugins": true,
+    "configurationDefaults": {
+      "editor.tokenColorCustomizations": {
+        "[*Dark*]": {
+          "textMateRules": [
+            {
+              "scope": [
+                "keyword.control.typeql",
+                "keyword.other.typeql"
+              ],
+              "settings": {
+                "foreground": "#e5c07b"
+              }
+            },
+            {
+              "scope": "storage.type.typeql",
+              "settings": {
+                "foreground": "#98c379"
+              }
+            },
+            {
+              "scope": "variable.other.typeql",
+              "settings": {
+                "foreground": "#b392f0"
+              }
+            }
+          ]
+        },
+        "[*Light*]": {
+          "textMateRules": [
+            {
+              "scope": [
+                "keyword.control.typeql",
+                "keyword.other.typeql"
+              ],
+              "settings": {
+                "foreground": "#986801"
+              }
+            },
+            {
+              "scope": "storage.type.typeql",
+              "settings": {
+                "foreground": "#3a7d2c"
+              }
+            },
+            {
+              "scope": "variable.other.typeql",
+              "settings": {
+                "foreground": "#6f42c1"
+              }
+            }
+          ]
+        },
+        "textMateRules": [
+          {
+            "scope": [
+              "keyword.control.typeql",
+              "keyword.other.typeql"
+            ],
+            "settings": {
+              "foreground": "#e5c07b"
+            }
+          },
+          {
+            "scope": "storage.type.typeql",
+            "settings": {
+              "foreground": "#98c379"
+            }
+          },
+          {
+            "scope": "variable.other.typeql",
+            "settings": {
+              "foreground": "#b392f0"
+            }
+          }
+        ]
+      }
+    }
   },
   "scripts": {
     "test": "vscode-tmgrammar-snap \"test/fixtures/*.tql\"",
