@@ -1,0 +1,12 @@
+insert
+  $p isa person, has employee-id "E1", has salary 5e3;
+  $c isa company;
+  (employee: $p, employer: $c) isa employment;
+
+match $p isa person, has employee-id "E1";
+delete has $s of $p;
+
+match $p isa person;
+update $p has salary 2.5;
+
+put $p isa person, has name 'bob\'s';

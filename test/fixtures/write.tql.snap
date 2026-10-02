@@ -1,0 +1,119 @@
+>insert
+#^^^^^^ source.typeql keyword.control.typeql
+>  $p isa person, has employee-id "E1", has salary 5e3;
+#^^ source.typeql
+#  ^^ source.typeql variable.other.typeql
+#    ^ source.typeql
+#     ^^^ source.typeql keyword.other.typeql
+#        ^ source.typeql
+#         ^^^^^^ source.typeql entity.name.type.typeql
+#               ^ source.typeql punctuation.separator.comma.typeql
+#                ^ source.typeql
+#                 ^^^ source.typeql keyword.other.typeql
+#                    ^^^^^^^^^ source.typeql
+#                             ^ source.typeql keyword.operator.typeql
+#                              ^^^ source.typeql
+#                                 ^ source.typeql string.quoted.double.typeql
+#                                  ^^ source.typeql string.quoted.double.typeql
+#                                    ^ source.typeql string.quoted.double.typeql
+#                                     ^ source.typeql punctuation.separator.comma.typeql
+#                                      ^ source.typeql
+#                                       ^^^ source.typeql keyword.other.typeql
+#                                          ^^^^^^^^ source.typeql
+#                                                  ^^^ source.typeql constant.numeric.float.typeql
+#                                                     ^ source.typeql punctuation.terminator.statement.typeql
+>  $c isa company;
+#^^ source.typeql
+#  ^^ source.typeql variable.other.typeql
+#    ^ source.typeql
+#     ^^^ source.typeql keyword.other.typeql
+#        ^ source.typeql
+#         ^^^^^^^ source.typeql entity.name.type.typeql
+#                ^ source.typeql punctuation.terminator.statement.typeql
+>  (employee: $p, employer: $c) isa employment;
+#^^ source.typeql
+#  ^ source.typeql punctuation.definition.bracket.typeql
+#   ^^^^^^^^ source.typeql
+#           ^ source.typeql punctuation.separator.colon.typeql
+#            ^ source.typeql
+#             ^^ source.typeql variable.other.typeql
+#               ^ source.typeql punctuation.separator.comma.typeql
+#                ^^^^^^^^^ source.typeql
+#                         ^ source.typeql punctuation.separator.colon.typeql
+#                          ^ source.typeql
+#                           ^^ source.typeql variable.other.typeql
+#                             ^ source.typeql punctuation.definition.bracket.typeql
+#                              ^ source.typeql
+#                               ^^^ source.typeql keyword.other.typeql
+#                                  ^ source.typeql
+#                                   ^^^^^^^^^^ source.typeql entity.name.type.typeql
+#                                             ^ source.typeql punctuation.terminator.statement.typeql
+>
+>match $p isa person, has employee-id "E1";
+#^^^^^ source.typeql keyword.control.typeql
+#     ^ source.typeql
+#      ^^ source.typeql variable.other.typeql
+#        ^ source.typeql
+#         ^^^ source.typeql keyword.other.typeql
+#            ^ source.typeql
+#             ^^^^^^ source.typeql entity.name.type.typeql
+#                   ^ source.typeql punctuation.separator.comma.typeql
+#                    ^ source.typeql
+#                     ^^^ source.typeql keyword.other.typeql
+#                        ^^^^^^^^^ source.typeql
+#                                 ^ source.typeql keyword.operator.typeql
+#                                  ^^^ source.typeql
+#                                     ^ source.typeql string.quoted.double.typeql
+#                                      ^^ source.typeql string.quoted.double.typeql
+#                                        ^ source.typeql string.quoted.double.typeql
+#                                         ^ source.typeql punctuation.terminator.statement.typeql
+>delete has $s of $p;
+#^^^^^^ source.typeql keyword.control.typeql
+#      ^ source.typeql
+#       ^^^ source.typeql keyword.other.typeql
+#          ^ source.typeql
+#           ^^ source.typeql variable.other.typeql
+#             ^ source.typeql
+#              ^^ source.typeql keyword.other.typeql
+#                ^ source.typeql
+#                 ^^ source.typeql variable.other.typeql
+#                   ^ source.typeql punctuation.terminator.statement.typeql
+>
+>match $p isa person;
+#^^^^^ source.typeql keyword.control.typeql
+#     ^ source.typeql
+#      ^^ source.typeql variable.other.typeql
+#        ^ source.typeql
+#         ^^^ source.typeql keyword.other.typeql
+#            ^ source.typeql
+#             ^^^^^^ source.typeql entity.name.type.typeql
+#                   ^ source.typeql punctuation.terminator.statement.typeql
+>update $p has salary 2.5;
+#^^^^^^ source.typeql keyword.control.typeql
+#      ^ source.typeql
+#       ^^ source.typeql variable.other.typeql
+#         ^ source.typeql
+#          ^^^ source.typeql keyword.other.typeql
+#             ^^^^^^^^ source.typeql
+#                     ^^^ source.typeql constant.numeric.float.typeql
+#                        ^ source.typeql punctuation.terminator.statement.typeql
+>
+>put $p isa person, has name 'bob\'s';
+#^^^ source.typeql keyword.control.typeql
+#   ^ source.typeql
+#    ^^ source.typeql variable.other.typeql
+#      ^ source.typeql
+#       ^^^ source.typeql keyword.other.typeql
+#          ^ source.typeql
+#           ^^^^^^ source.typeql entity.name.type.typeql
+#                 ^ source.typeql punctuation.separator.comma.typeql
+#                  ^ source.typeql
+#                   ^^^ source.typeql keyword.other.typeql
+#                      ^^^^^^ source.typeql
+#                            ^ source.typeql string.quoted.single.typeql
+#                             ^^^ source.typeql string.quoted.single.typeql
+#                                ^^ source.typeql string.quoted.single.typeql constant.character.escape.typeql
+#                                  ^ source.typeql string.quoted.single.typeql
+#                                   ^ source.typeql string.quoted.single.typeql
+#                                    ^ source.typeql punctuation.terminator.statement.typeql
+>

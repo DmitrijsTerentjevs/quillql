@@ -1,0 +1,139 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "TypeQL",
+  "scopeName": "source.typeql",
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#fetch-key" },
+    { "include": "#string" },
+    { "include": "#annotation" },
+    { "include": "#variable" },
+    { "include": "#function-declaration" },
+    { "include": "#type-label-context" },
+    { "include": "#stage-keyword" },
+    { "include": "#schema-keyword" },
+    { "include": "#type-kind" },
+    { "include": "#value-type" },
+    { "include": "#constant" },
+    { "include": "#number" },
+    { "include": "#builtin-function" },
+    { "include": "#function-call" },
+    { "include": "#operator" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.line.number-sign.typeql",
+      "match": "#.*$"
+    },
+    "fetch-key": {
+      "name": "support.type.property-name.typeql",
+      "match": "\"(?:[^\"\\\\]|\\\\.)*\"(?=\\s*:)"
+    },
+    "string": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.typeql",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [{ "name": "constant.character.escape.typeql", "match": "\\\\." }]
+        },
+        {
+          "name": "string.quoted.single.typeql",
+          "begin": "'",
+          "end": "'",
+          "patterns": [{ "name": "constant.character.escape.typeql", "match": "\\\\." }]
+        }
+      ]
+    },
+    "annotation": {
+      "name": "entity.other.attribute-name.annotation.typeql",
+      "match": "@[A-Za-z_][\\w-]*"
+    },
+    "variable": {
+      "name": "variable.other.typeql",
+      "match": "\\$[A-Za-z_][\\w-]*|\\$_"
+    },
+    "function-declaration": {
+      "match": "(?<![\\w-])(fun)\\s+([A-Za-z_][\\w-]*)",
+      "captures": {
+        "1": { "name": "keyword.other.typeql" },
+        "2": { "name": "entity.name.function.typeql" }
+      }
+    },
+    "type-label-context": {
+      "match": "(?<![\\w-])(sub!?|owns|plays|relates|isa!?|as|entity|relation|attribute|struct)\\s+([A-Za-z_][\\w-]*)(?:(:)([A-Za-z_][\\w-]*))?(?![\\w-]*\\()",
+      "captures": {
+        "1": { "patterns": [ { "include": "#type-kind" }, { "include": "#schema-keyword" } ] },
+        "2": { "name": "entity.name.type.typeql" },
+        "3": { "name": "punctuation.separator.role.typeql" },
+        "4": { "name": "entity.name.type.role.typeql" }
+      }
+    },
+    "stage-keyword": {
+      "name": "keyword.control.typeql",
+      "match": "(?<![\\w$-])(define|redefine|undefine|match|fetch|insert|put|update|delete|select|sort|offset|limit|reduce|groupby|with|given|require|distinct|asc|desc|try|or|not|end)(?![\\w-])"
+    },
+    "schema-keyword": {
+      "name": "keyword.other.typeql",
+      "match": "(?<![\\w$-])(sub!?|owns|plays|relates|links|has|isa!?|is|as|alias|value|fun|from|in|return|let|of|like|contains|label|iid|first|last|check)(?![\\w-])"
+    },
+    "type-kind": {
+      "name": "storage.type.typeql",
+      "match": "(?<![\\w$-])(entity|relation|attribute)(?![\\w-])"
+    },
+    "value-type": {
+      "name": "support.type.typeql",
+      "match": "(?<![\\w$-])(boolean|integer|double|decimal|string|datetime-tz|datetime|date|duration|struct)(?![\\w-])"
+    },
+    "constant": {
+      "name": "constant.language.typeql",
+      "match": "(?<![\\w$-])(true|false)(?![\\w-])"
+    },
+    "number": {
+      "patterns": [
+        {
+          "name": "constant.numeric.datetime.typeql",
+          "match": "\\b\\d{4}-\\d{2}-\\d{2}(?:T\\d{2}:\\d{2}(?::\\d{2}(?:\\.\\d+)?)?(?:Z|[+-]\\d{2}:?\\d{2})?)?\\b"
+        },
+        {
+          "name": "constant.numeric.duration.typeql",
+          "match": "\\bP(?:\\d+Y)?(?:\\d+M)?(?:\\d+W)?(?:\\d+D)?(?:T(?:\\d+H)?(?:\\d+M)?(?:\\d+(?:\\.\\d+)?S)?)?(?![\\w-])(?<=[YMWDHS])"
+        },
+        {
+          "name": "constant.numeric.decimal.typeql",
+          "match": "[+-]?\\d+(?:\\.\\d+)?dec\\b"
+        },
+        {
+          "name": "constant.numeric.float.typeql",
+          "match": "[+-]?\\d+\\.\\d+(?:[eE][+-]?\\d+)?\\b(?!\\.)|[+-]?\\d+[eE][+-]?\\d+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.typeql",
+          "match": "[+-]?\\b\\d+\\b"
+        }
+      ]
+    },
+    "builtin-function": {
+      "name": "support.function.builtin.typeql",
+      "match": "(?<![\\w$-])(count|sum|max|min|mean|median|std|list|abs|ceil|floor|round|len)(?=\\s*\\()"
+    },
+    "function-call": {
+      "match": "(?<![\\w$-])([A-Za-z_][\\w-]*)(?=\\s*\\()",
+      "captures": { "1": { "name": "support.function.typeql" } }
+    },
+    "operator": {
+      "name": "keyword.operator.typeql",
+      "match": "==|!=|<=|>=|->|\\.\\.|[=<>+\\-*/%]"
+    },
+    "punctuation": {
+      "patterns": [
+        { "name": "punctuation.terminator.statement.typeql", "match": ";" },
+        { "name": "punctuation.separator.comma.typeql", "match": "," },
+        { "name": "punctuation.separator.colon.typeql", "match": ":" },
+        { "name": "punctuation.accessor.typeql", "match": "\\." },
+        { "name": "punctuation.definition.bracket.typeql", "match": "[(){}\\[\\]]" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,161 @@
+># schema example
+#^^^^^^^^^^^^^^^^ source.typeql comment.line.number-sign.typeql
+>define
+#^^^^^^ source.typeql keyword.control.typeql
+>  attribute employee-id value string @regex("^E[0-9]+$");
+#^^ source.typeql
+#  ^^^^^^^^^ source.typeql storage.type.typeql
+#           ^ source.typeql
+#            ^^^^^^^^^^^ source.typeql entity.name.type.typeql
+#                       ^ source.typeql
+#                        ^^^^^ source.typeql keyword.other.typeql
+#                             ^ source.typeql
+#                              ^^^^^^ source.typeql support.type.typeql
+#                                    ^ source.typeql
+#                                     ^^^^^^ source.typeql entity.other.attribute-name.annotation.typeql
+#                                           ^ source.typeql punctuation.definition.bracket.typeql
+#                                            ^ source.typeql string.quoted.double.typeql
+#                                             ^^^^^^^^^ source.typeql string.quoted.double.typeql
+#                                                      ^ source.typeql string.quoted.double.typeql
+#                                                       ^ source.typeql punctuation.definition.bracket.typeql
+#                                                        ^ source.typeql punctuation.terminator.statement.typeql
+>  attribute salary value decimal;
+#^^ source.typeql
+#  ^^^^^^^^^ source.typeql storage.type.typeql
+#           ^ source.typeql
+#            ^^^^^^ source.typeql entity.name.type.typeql
+#                  ^ source.typeql
+#                   ^^^^^ source.typeql keyword.other.typeql
+#                        ^ source.typeql
+#                         ^^^^^^^ source.typeql support.type.typeql
+#                                ^ source.typeql punctuation.terminator.statement.typeql
+>  attribute start-date value datetime;
+#^^ source.typeql
+#  ^^^^^^^^^ source.typeql storage.type.typeql
+#           ^ source.typeql
+#            ^^^^^^^^^^ source.typeql entity.name.type.typeql
+#                      ^ source.typeql
+#                       ^^^^^ source.typeql keyword.other.typeql
+#                            ^ source.typeql
+#                             ^^^^^^^^ source.typeql support.type.typeql
+#                                     ^ source.typeql punctuation.terminator.statement.typeql
+>  entity person @abstract,
+#^^ source.typeql
+#  ^^^^^^ source.typeql storage.type.typeql
+#        ^ source.typeql
+#         ^^^^^^ source.typeql entity.name.type.typeql
+#               ^ source.typeql
+#                ^^^^^^^^^ source.typeql entity.other.attribute-name.annotation.typeql
+#                         ^ source.typeql punctuation.separator.comma.typeql
+>    owns employee-id @key,
+#^^^^ source.typeql
+#    ^^^^ source.typeql keyword.other.typeql
+#        ^ source.typeql
+#         ^^^^^^^^^^^ source.typeql entity.name.type.typeql
+#                    ^ source.typeql
+#                     ^^^^ source.typeql entity.other.attribute-name.annotation.typeql
+#                         ^ source.typeql punctuation.separator.comma.typeql
+>    owns salary @card(0..1),
+#^^^^ source.typeql
+#    ^^^^ source.typeql keyword.other.typeql
+#        ^ source.typeql
+#         ^^^^^^ source.typeql entity.name.type.typeql
+#               ^ source.typeql
+#                ^^^^^ source.typeql entity.other.attribute-name.annotation.typeql
+#                     ^ source.typeql punctuation.definition.bracket.typeql
+#                      ^ source.typeql constant.numeric.integer.typeql
+#                       ^^ source.typeql keyword.operator.typeql
+#                         ^ source.typeql constant.numeric.integer.typeql
+#                          ^ source.typeql punctuation.definition.bracket.typeql
+#                           ^ source.typeql punctuation.separator.comma.typeql
+>    plays employment:employee;
+#^^^^ source.typeql
+#    ^^^^^ source.typeql keyword.other.typeql
+#         ^ source.typeql
+#          ^^^^^^^^^^ source.typeql entity.name.type.typeql
+#                    ^ source.typeql punctuation.separator.role.typeql
+#                     ^^^^^^^^ source.typeql entity.name.type.role.typeql
+#                             ^ source.typeql punctuation.terminator.statement.typeql
+>  entity company, plays employment:employer;
+#^^ source.typeql
+#  ^^^^^^ source.typeql storage.type.typeql
+#        ^ source.typeql
+#         ^^^^^^^ source.typeql entity.name.type.typeql
+#                ^ source.typeql punctuation.separator.comma.typeql
+#                 ^ source.typeql
+#                  ^^^^^ source.typeql keyword.other.typeql
+#                       ^ source.typeql
+#                        ^^^^^^^^^^ source.typeql entity.name.type.typeql
+#                                  ^ source.typeql punctuation.separator.role.typeql
+#                                   ^^^^^^^^ source.typeql entity.name.type.role.typeql
+#                                           ^ source.typeql punctuation.terminator.statement.typeql
+>  relation employment,
+#^^ source.typeql
+#  ^^^^^^^^ source.typeql storage.type.typeql
+#          ^ source.typeql
+#           ^^^^^^^^^^ source.typeql entity.name.type.typeql
+#                     ^ source.typeql punctuation.separator.comma.typeql
+>    relates employer,
+#^^^^ source.typeql
+#    ^^^^^^^ source.typeql keyword.other.typeql
+#           ^ source.typeql
+#            ^^^^^^^^ source.typeql entity.name.type.typeql
+#                    ^ source.typeql punctuation.separator.comma.typeql
+>    relates employee @card(1..3);
+#^^^^ source.typeql
+#    ^^^^^^^ source.typeql keyword.other.typeql
+#           ^ source.typeql
+#            ^^^^^^^^ source.typeql entity.name.type.typeql
+#                    ^ source.typeql
+#                     ^^^^^ source.typeql entity.other.attribute-name.annotation.typeql
+#                          ^ source.typeql punctuation.definition.bracket.typeql
+#                           ^ source.typeql constant.numeric.integer.typeql
+#                            ^^ source.typeql keyword.operator.typeql
+#                              ^ source.typeql constant.numeric.integer.typeql
+#                               ^ source.typeql punctuation.definition.bracket.typeql
+#                                ^ source.typeql punctuation.terminator.statement.typeql
+>  entity manager sub person;
+#^^ source.typeql
+#  ^^^^^^ source.typeql storage.type.typeql
+#        ^ source.typeql
+#         ^^^^^^^ source.typeql entity.name.type.typeql
+#                ^ source.typeql
+#                 ^^^ source.typeql keyword.other.typeql
+#                    ^ source.typeql
+#                     ^^^^^^ source.typeql entity.name.type.typeql
+#                           ^ source.typeql punctuation.terminator.statement.typeql
+>
+>  fun salary_of($p: person) -> decimal:
+#^^ source.typeql
+#  ^^^ source.typeql keyword.other.typeql
+#     ^ source.typeql
+#      ^^^^^^^^^ source.typeql entity.name.function.typeql
+#               ^ source.typeql punctuation.definition.bracket.typeql
+#                ^^ source.typeql variable.other.typeql
+#                  ^ source.typeql punctuation.separator.colon.typeql
+#                   ^^^^^^^ source.typeql
+#                          ^ source.typeql punctuation.definition.bracket.typeql
+#                           ^ source.typeql
+#                            ^^ source.typeql keyword.operator.typeql
+#                              ^ source.typeql
+#                               ^^^^^^^ source.typeql support.type.typeql
+#                                      ^ source.typeql punctuation.separator.colon.typeql
+>    match $p has salary $s;
+#^^^^ source.typeql
+#    ^^^^^ source.typeql keyword.control.typeql
+#         ^ source.typeql
+#          ^^ source.typeql variable.other.typeql
+#            ^ source.typeql
+#             ^^^ source.typeql keyword.other.typeql
+#                ^^^^^^^^ source.typeql
+#                        ^^ source.typeql variable.other.typeql
+#                          ^ source.typeql punctuation.terminator.statement.typeql
+>    return first $s;
+#^^^^ source.typeql
+#    ^^^^^^ source.typeql keyword.other.typeql
+#          ^ source.typeql
+#           ^^^^^ source.typeql keyword.other.typeql
+#                ^ source.typeql
+#                 ^^ source.typeql variable.other.typeql
+#                   ^ source.typeql punctuation.terminator.statement.typeql
+>

@@ -1,0 +1,18 @@
+# schema example
+define
+  attribute employee-id value string @regex("^E[0-9]+$");
+  attribute salary value decimal;
+  attribute start-date value datetime;
+  entity person @abstract,
+    owns employee-id @key,
+    owns salary @card(0..1),
+    plays employment:employee;
+  entity company, plays employment:employer;
+  relation employment,
+    relates employer,
+    relates employee @card(1..3);
+  entity manager sub person;
+
+  fun salary_of($p: person) -> decimal:
+    match $p has salary $s;
+    return first $s;

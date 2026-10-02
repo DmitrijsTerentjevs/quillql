@@ -1,0 +1,17 @@
+match
+  $p isa! person, has employee-id $id, has salary $s;
+  $e isa employment, links (employee: $p, employer: $c);
+  $s > 1000.50dec;
+  not { $p isa manager; };
+  let $total = $s * 2;
+  $p has start-date >= 2024-01-01T10:00:00;
+sort $s desc;
+limit 10;
+fetch {
+  "id": $id,
+  "salary": $s,
+  "all": { $p.* }
+};
+
+match $x isa person;
+reduce $n = count($x);
