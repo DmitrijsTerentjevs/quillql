@@ -3,7 +3,7 @@
   "displayName": "TypeQL Syntax Highlighter",
   "description": "Syntax highlighting for TypeDB 3.x TypeQL",
   "version": "0.1.0",
-  "publisher": "local",
+  "publisher": "procyonntta",
   "license": "MIT",
   "engines": {
     "vscode": "^1.80.0"
@@ -138,5 +138,13 @@
   "extensionKind": [
     "ui",
     "workspace"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Procyonntta/quillql.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Procyonntta/quillql/issues"
+  },
+  "homepage": "https://github.com/Procyonntta/quillql#readme"
 }
