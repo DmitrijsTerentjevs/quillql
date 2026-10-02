@@ -18,6 +18,7 @@
     { "include": "#number" },
     { "include": "#builtin-function" },
     { "include": "#function-call" },
+    { "include": "#identifier" },
     { "include": "#operator" },
     { "include": "#punctuation" }
   ],
@@ -62,7 +63,7 @@
       }
     },
     "type-label-context": {
-      "match": "(?<![\\w-])(sub!?|owns|plays|relates|isa!?|as|entity|relation|attribute|struct)\\s+([A-Za-z_][\\w-]*)(?:(:)([A-Za-z_][\\w-]*))?(?![\\w-]*\\()",
+      "match": "(?<![\\w-])(sub!?|owns|plays|relates|has|isa!?|as|alias|entity|relation|attribute|struct)\\s+([A-Za-z_][\\w-]*)(?:(:)([A-Za-z_][\\w-]*))?(?![\\w-]*\\()",
       "captures": {
         "1": { "patterns": [ { "include": "#type-kind" }, { "include": "#schema-keyword" } ] },
         "2": { "name": "entity.name.type.typeql" },
@@ -122,9 +123,12 @@
       "match": "(?<![\\w$-])([A-Za-z_][\\w-]*)(?=\\s*\\()",
       "captures": { "1": { "name": "support.function.typeql" } }
     },
+    "identifier": {
+      "match": "(?<![\\w$-])[A-Za-z_][\\w-]*"
+    },
     "operator": {
       "name": "keyword.operator.typeql",
-      "match": "==|!=|<=|>=|->|\\.\\.|[=<>+\\-*/%]"
+      "match": "==|!=|<=|>=|->|\\.\\.|[=<>+\\-*/%^?]"
     },
     "punctuation": {
       "patterns": [

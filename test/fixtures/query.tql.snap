@@ -10,14 +10,16 @@
 #                ^ source.typeql punctuation.separator.comma.typeql
 #                 ^ source.typeql
 #                  ^^^ source.typeql keyword.other.typeql
-#                     ^^^^^^^^^ source.typeql
-#                              ^ source.typeql keyword.operator.typeql
-#                               ^^^ source.typeql
+#                     ^ source.typeql
+#                      ^^^^^^^^^^^ source.typeql entity.name.type.typeql
+#                                 ^ source.typeql
 #                                  ^^^ source.typeql variable.other.typeql
 #                                     ^ source.typeql punctuation.separator.comma.typeql
 #                                      ^ source.typeql
 #                                       ^^^ source.typeql keyword.other.typeql
-#                                          ^^^^^^^^ source.typeql
+#                                          ^ source.typeql
+#                                           ^^^^^^ source.typeql entity.name.type.typeql
+#                                                 ^ source.typeql
 #                                                  ^^ source.typeql variable.other.typeql
 #                                                    ^ source.typeql punctuation.terminator.statement.typeql
 >  $e isa employment, links (employee: $p, employer: $c);
@@ -37,7 +39,8 @@
 #                                     ^ source.typeql
 #                                      ^^ source.typeql variable.other.typeql
 #                                        ^ source.typeql punctuation.separator.comma.typeql
-#                                         ^^^^^^^^^ source.typeql
+#                                         ^ source.typeql
+#                                          ^^^^^^^^ source.typeql
 #                                                  ^ source.typeql punctuation.separator.colon.typeql
 #                                                   ^ source.typeql
 #                                                    ^^ source.typeql variable.other.typeql
@@ -85,9 +88,9 @@
 #  ^^ source.typeql variable.other.typeql
 #    ^ source.typeql
 #     ^^^ source.typeql keyword.other.typeql
-#        ^^^^^^ source.typeql
-#              ^ source.typeql keyword.operator.typeql
-#               ^^^^^ source.typeql
+#        ^ source.typeql
+#         ^^^^^^^^^^ source.typeql entity.name.type.typeql
+#                   ^ source.typeql
 #                    ^^ source.typeql keyword.operator.typeql
 #                      ^ source.typeql
 #                       ^^^^^^^^^^^^^^^^^^^ source.typeql constant.numeric.datetime.typeql

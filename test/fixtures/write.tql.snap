@@ -10,16 +10,18 @@
 #               ^ source.typeql punctuation.separator.comma.typeql
 #                ^ source.typeql
 #                 ^^^ source.typeql keyword.other.typeql
-#                    ^^^^^^^^^ source.typeql
-#                             ^ source.typeql keyword.operator.typeql
-#                              ^^^ source.typeql
+#                    ^ source.typeql
+#                     ^^^^^^^^^^^ source.typeql entity.name.type.typeql
+#                                ^ source.typeql
 #                                 ^ source.typeql string.quoted.double.typeql
 #                                  ^^ source.typeql string.quoted.double.typeql
 #                                    ^ source.typeql string.quoted.double.typeql
 #                                     ^ source.typeql punctuation.separator.comma.typeql
 #                                      ^ source.typeql
 #                                       ^^^ source.typeql keyword.other.typeql
-#                                          ^^^^^^^^ source.typeql
+#                                          ^ source.typeql
+#                                           ^^^^^^ source.typeql entity.name.type.typeql
+#                                                 ^ source.typeql
 #                                                  ^^^ source.typeql constant.numeric.float.typeql
 #                                                     ^ source.typeql punctuation.terminator.statement.typeql
 >  $c isa company;
@@ -38,7 +40,8 @@
 #            ^ source.typeql
 #             ^^ source.typeql variable.other.typeql
 #               ^ source.typeql punctuation.separator.comma.typeql
-#                ^^^^^^^^^ source.typeql
+#                ^ source.typeql
+#                 ^^^^^^^^ source.typeql
 #                         ^ source.typeql punctuation.separator.colon.typeql
 #                          ^ source.typeql
 #                           ^^ source.typeql variable.other.typeql
@@ -60,9 +63,9 @@
 #                   ^ source.typeql punctuation.separator.comma.typeql
 #                    ^ source.typeql
 #                     ^^^ source.typeql keyword.other.typeql
-#                        ^^^^^^^^^ source.typeql
-#                                 ^ source.typeql keyword.operator.typeql
-#                                  ^^^ source.typeql
+#                        ^ source.typeql
+#                         ^^^^^^^^^^^ source.typeql entity.name.type.typeql
+#                                    ^ source.typeql
 #                                     ^ source.typeql string.quoted.double.typeql
 #                                      ^^ source.typeql string.quoted.double.typeql
 #                                        ^ source.typeql string.quoted.double.typeql
@@ -94,7 +97,9 @@
 #       ^^ source.typeql variable.other.typeql
 #         ^ source.typeql
 #          ^^^ source.typeql keyword.other.typeql
-#             ^^^^^^^^ source.typeql
+#             ^ source.typeql
+#              ^^^^^^ source.typeql entity.name.type.typeql
+#                    ^ source.typeql
 #                     ^^^ source.typeql constant.numeric.float.typeql
 #                        ^ source.typeql punctuation.terminator.statement.typeql
 >
@@ -109,7 +114,9 @@
 #                 ^ source.typeql punctuation.separator.comma.typeql
 #                  ^ source.typeql
 #                   ^^^ source.typeql keyword.other.typeql
-#                      ^^^^^^ source.typeql
+#                      ^ source.typeql
+#                       ^^^^ source.typeql entity.name.type.typeql
+#                           ^ source.typeql
 #                            ^ source.typeql string.quoted.single.typeql
 #                             ^^^ source.typeql string.quoted.single.typeql
 #                                ^^ source.typeql string.quoted.single.typeql constant.character.escape.typeql
