@@ -6,6 +6,7 @@
   "publisher": "procyon",
   "keywords": ["typeql", "typedb", "tql", "syntax", "highlighting", "database"],
   "license": "MIT",
+  "icon": "images/icon.png",
   "engines": {
     "vscode": "^1.80.0"
   },
@@ -142,10 +143,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/Procyonntta/quillql.git"
+    "url": "https://github.com/DmitrijsTerentjevs/quillql.git"
   },
   "bugs": {
-    "url": "https://github.com/Procyonntta/quillql/issues"
+    "url": "https://github.com/DmitrijsTerentjevs/quillql/issues"
   },
-  "homepage": "https://github.com/Procyonntta/quillql#readme"
+  "homepage": "https://github.com/DmitrijsTerentjevs/quillql#readme"
 }

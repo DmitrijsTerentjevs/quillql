@@ -3,3 +3,6 @@ test/**
 node_modules/**
 *.vsix
 .github/**
+images/*.svg
+.gitignore
+.gitattributes
