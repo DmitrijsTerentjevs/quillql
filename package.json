@@ -1,9 +1,10 @@
 {
-  "name": "typeql-highlighter",
-  "displayName": "TypeQL Syntax Highlighter",
-  "description": "Syntax highlighting for TypeDB 3.x TypeQL",
+  "name": "quillql",
+  "displayName": "QuillQL – TypeQL 3 Syntax Highlighting",
+  "description": "Syntax highlighting for TypeDB 3.x TypeQL, including ```typeql blocks in Markdown and the Markdown preview",
   "version": "0.1.0",
-  "publisher": "procyonntta",
+  "publisher": "procyon",
+  "keywords": ["typeql", "typedb", "tql", "syntax", "highlighting", "database"],
   "license": "MIT",
   "engines": {
     "vscode": "^1.80.0"
